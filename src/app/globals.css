@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
-:root {
+:root { 
+  /* Default accent = electric blue (HSL triplet) */
+  --accent: 210 100% 60%;
+ }
+
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
+} */
+
+:root {
+  --accent: 210 100% 60%;
+  --accent-foreground: 0 0% 100%;
+}
+
+/* optional: you can tweak accent per theme if you ever want */
+.dark {
+  /* keep same accent in dark for now */
+  --accent: 210 100% 60%;
 }
 
 @theme inline {
@@ -12,7 +28,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;

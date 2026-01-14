@@ -1,65 +1,100 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+function Tile({
+  title,
+  desc,
+  href,
+  kicker,
+}: {
+  title: string;
+  desc: string;
+  href: string;
+  kicker: string;
+}) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <Link
+      href={href}
+      className="block rounded-2xl border p-6 transition hover:bg-black/5"
+    >
+      <div className="text-xs uppercase tracking-wide opacity-60">{kicker}</div>
+      <div className="mt-2 text-xl font-semibold">{title}</div>
+      <p className="mt-2 text-sm opacity-80">{desc}</p>
+      <div className="mt-4 text-sm underline opacity-80">Open →</div>
+    </Link>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-14">
+      <div className="max-w-2xl">
+        <div className="text-sm opacity-70">Full-Stack Developer • React • AWS • TypeScript</div>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight">
+          I build clean, data-driven UIs that behave like products.
+        </h1>
+        <p className="mt-4 text-base opacity-80">
+          Case studies focused on system thinking: performance, UX clarity, and reliable state in complex dashboards.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/verizon"
+            className="rounded-full border border-[hsl(var(--accent-foreground))] bg-[hsl(var(--accent))] px-5 py-2 text-sm font-medium text-[hsl(var(--accent-foreground))] transition hover:opacity-90"
+          >
+            Verizon Platform Suite
+          </Link>
+          <Link
+            href="/projects"
+            className="rounded-full border border-[hsl(var(--accent-background))] bg-[hsl(var(--accent-background))] px-5 py-2 text-sm font-medium text-[hsl(var(--accent-background))] transition hover:opacity-90"
+          >
+            All Projects
+          </Link>
+        </div>
+
+        <p className="mt-5 text-sm text-[hsl(var(--accent-background))] opacity-60">
+          Recent work includes Verizon ThingSpace platforms (public links + NDA-safe case studies).
+        </p>
+        </div>
+
+
+      <section className="mt-12 grid gap-4 md:grid-cols-3">
+        <Tile
+          kicker="Featured"
+          title="Verizon Sensor Platform Suite"
+          desc="Four connected platforms/tools. Two public proof points + two NDA-safe internal case studies."
+          href="/verizon"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <Tile
+          kicker="Flagship"
+          title="HomeSense (Personal)"
+          desc="IoT sensing + cloud + dashboarding — built end-to-end with an engineer’s obsession for clean systems."
+          href="/projects"
+        />
+        <Tile
+          kicker="Story"
+          title="Projects Index"
+          desc="Filter by Verizon/AWS/React/Data Viz/Internal Tooling and dive into case studies."
+          href="/projects"
+        />
+      </section>
+
+      <section id="contact" className="mt-16 rounded-2xl border border-[hsl(var(--accent-backround))] bg-[hsl(var(--accent-backround))] p-8">
+  <h2 className="text-2xl font-semibold">Contact</h2>
+  <p className="mt-2 text-[hsl(var(--accent-backround))] opacity-75">
+    Reach me here:
+  </p>
+
+  <div className="mt-5 flex flex-wrap gap-3 text-sm">
+  <a className="..." href="mailto:jgdevelops23@gmail.com">Email</a>
+<a className="..." href="https://www.linkedin.com/in/jgdevelopments/" target="_blank" rel="noreferrer">LinkedIn</a>
+<a className="..." href="https://github.com/JGDevelopments" target="_blank" rel="noreferrer">GitHub</a>
+<a className="..." href="/resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
+  </div>
+
+  <p className="mt-4 text-sm text-[hsl(var(--accent-backround))] opacity-60">
+    Open to: Frontend / Full-stack roles (React + TypeScript + AWS), especially data-heavy product UIs.
+  </p>
+</section>
+    </main>
   );
 }
