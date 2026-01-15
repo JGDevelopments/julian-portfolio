@@ -10,7 +10,14 @@ export type Project = {
   org: "Verizon" | "Personal";
   suite?: string; // e.g., "Verizon Sensor Platform Suite"
   kind: ProjectKind;
-
+  caseStudy?: {
+    context?: string;
+    responsibilities?: string[];
+    problems?: string[];
+    approach?: string[];
+    results?: string[];
+    whatILearned?: string;
+  };
   summary: string;
 
   tags: string[];
@@ -36,6 +43,8 @@ export type Project = {
     next: string[];
   };
 };
+
+
 
 export const TAGS = [
   "Verizon",
@@ -364,7 +373,7 @@ export function getProjects(): Project[] {
 }
 
 /** Find one project by slug */
-export function getProject(slug: string): Project | undefined {
+export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
@@ -388,4 +397,8 @@ export function getPublicProjects(): Project[] {
 /** Convenience: projects that include a tag */
 export function getProjectsByTag(tag: string): Project[] {
   return projects.filter((p) => p.tags.includes(tag));
+}
+
+export function getAllTags() {
+  return Array.from(new Set(projects.flatMap((p) => p.tags ?? []))).sort();
 }

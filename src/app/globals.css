@@ -1,6 +1,9 @@
 @config "../../tailwind.config.js";
 @import "tailwindcss";
 
+/* Tailwind v4: make `dark:` respond to the `.dark` class (next-themes), not OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Base theme variables */
 :root {
   --background: #ffffff;
@@ -9,6 +12,10 @@
   /* Default accent = electric blue (HSL triplet) */
   --accent: 210 100% 60%;
   --accent-foreground: 0 0% 100%;
+
+  /* Theme-aware monochrome accent (prevents "white on white" in light mode) */
+  --mono-accent: 0 0% 0%;
+  --mono-accent-foreground: 0 0% 100%;
 }
 
 /* Dark mode overrides (used when .dark class is present via next-themes) */
@@ -19,6 +26,10 @@
   /* keep same accent in dark for now */
   --accent: 210 100% 60%;
   --accent-foreground: 0 0% 100%;
+
+  /* In dark mode, monochrome flips to stay high-contrast */
+  --mono-accent: 0 0% 100%;
+  --mono-accent-foreground: 0 0% 0%;
 }
 
 /* Tailwind v4 theme mapping (fine to keep) */

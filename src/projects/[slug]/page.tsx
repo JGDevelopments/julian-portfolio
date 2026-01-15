@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject } from "@/content/projects";
+import { getProjectBySlug } from "@/content/projects";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -15,7 +15,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function ProjectCaseStudy({ params }: { params: { slug: string } }) {
-  const p = getProject(params.slug);
+  const p = getProjectBySlug(params.slug);
   if (!p) return notFound();
 
   return (
