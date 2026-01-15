@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AccentProvider } from "@/components/AccentProvider";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata: Metadata = {
   title: "Julian — Full-Stack Developer (React + AWS)",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AccentProvider>
             <SiteHeader />
             {children}
+            <SpeedInsights/>
             <footer className="mt-16 border-t border-black/10 dark:border-white/10">
               <div className="mx-auto max-w-5xl px-6 py-10 text-sm text-black/60 dark:text-white/60">
                 © {new Date().getFullYear()} Julian. Built with Next.js.
