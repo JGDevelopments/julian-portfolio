@@ -1,50 +1,22 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import { projects } from "@/content/projects";
-import { ALL_TAGS } from "@/lib/tags";
-import { TagFilter } from "@/components/TagFilter";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectsIndex } from "./ProjectsIndex";
 
 export default function ProjectsPage() {
-  const [selected, setSelected] = useState<string[]>([]);
-
-  const filtered = useMemo(() => {
-    if (selected.length === 0) return projects;
-    return projects.filter((p) => selected.every((t) => p.tags.includes(t)));
-  }, [selected]);
-
-  const verizon = filtered.filter((p) => p.org === "Verizon");
-  const personal = filtered.filter((p) => p.org !== "Verizon");
-
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-3xl font-semibold">Projects</h1>
-      <p className="mt-2 opacity-80">
-        Case studies that emphasize shipped systems, not just screenshots.
-      </p>
-
-      <div className="mt-8">
-        <TagFilter allTags={ALL_TAGS} onChange={setSelected} />
+    <main className="mx-auto max-w-5xl px-6 py-14">
+      <div className="max-w-2xl">
+        <div className="text-sm text-black/70 dark:text-white/70">
+          Case studies • filters • NDA-safe internals
+        </div>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-black dark:text-white">
+          Projects
+        </h1>
+        <p className="mt-4 text-base text-black/70 dark:text-white/70">
+          A curated set of work focused on data-heavy product UIs, reliability, and performance.
+        </p>
       </div>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Verizon: Platform Work</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {verizon.map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold">Independent / Personal</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {personal.map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
-        </div>
-      </section>
+      <ProjectsIndex projects={projects} />
     </main>
   );
 }

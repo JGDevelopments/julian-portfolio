@@ -1,26 +1,27 @@
+@config "../../tailwind.config.js";
 @import "tailwindcss";
 
-:root { 
-  /* Default accent = electric blue (HSL triplet) */
-  --accent: 210 100% 60%;
- }
-
-/* :root {
-  --background: #ffffff;
-  --foreground: #171717;
-} */
-
+/* Base theme variables */
 :root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+
+  /* Default accent = electric blue (HSL triplet) */
   --accent: 210 100% 60%;
   --accent-foreground: 0 0% 100%;
 }
 
-/* optional: you can tweak accent per theme if you ever want */
+/* Dark mode overrides (used when .dark class is present via next-themes) */
 .dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
   /* keep same accent in dark for now */
   --accent: 210 100% 60%;
+  --accent-foreground: 0 0% 100%;
 }
 
+/* Tailwind v4 theme mapping (fine to keep) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -28,12 +29,9 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* IMPORTANT:
+   Remove the prefers-color-scheme override.
+   next-themes is controlling theme via the .dark class. */
 
 body {
   background: var(--background);

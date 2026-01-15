@@ -45,13 +45,13 @@ export default function HomePage() {
           </Link>
           <Link
             href="/projects"
-            className="rounded-full border border-[hsl(var(--accent-background))] bg-[hsl(var(--accent-background))] px-5 py-2 text-sm font-medium text-[hsl(var(--accent-background))] transition hover:opacity-90"
-          >
+            className="rounded-full border border-black/10 px-5 py-2 text-sm text-black/80 transition hover:bg-black/[0.03]
+            dark:border-white/15 dark:text-white/80 dark:hover:bg-white/[0.06]"          >
             All Projects
           </Link>
         </div>
 
-        <p className="mt-5 text-sm text-[hsl(var(--accent-background))] opacity-60">
+        <p className="mt-5 text-sm text-black/60 dark:text-white/60">
           Recent work includes Verizon ThingSpace platforms (public links + NDA-safe case studies).
         </p>
         </div>
@@ -78,8 +78,11 @@ export default function HomePage() {
         />
       </section>
 
-      <section id="contact" className="mt-16 rounded-2xl border border-[hsl(var(--accent-backround))] bg-[hsl(var(--accent-backround))] p-8">
-  <h2 className="text-2xl font-semibold">Contact</h2>
+      <section
+  id="contact"
+  className="mt-16 rounded-2xl border border-black/10 bg-white p-8
+             dark:border-white/10 dark:bg-white/[0.03]"
+>  <h2 className="text-2xl font-semibold">Contact</h2>
   <p className="mt-2 text-[hsl(var(--accent-backround))] opacity-75">
     Reach me here:
   </p>
