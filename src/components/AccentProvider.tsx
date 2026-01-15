@@ -10,7 +10,9 @@ const ACCENTS: Record<AccentKey, { label: string; hsl: string }> = {
   violet: { label: "Violet", hsl: "265 95% 65%" },
   amber: { label: "Amber", hsl: "40 95% 55%" },
   rose: { label: "Rose", hsl: "345 85% 60%" },
-  mono: { label: "Monochrome", hsl: "0 0% 100%" }, // white accent = minimal look
+  // Monochrome is theme-aware via CSS vars defined in globals.css.
+  // Light: black accent on white. Dark: white accent on black.
+  mono: { label: "Monochrome", hsl: "var(--mono-accent)" },
 };
 
 type AccentContextValue = {
@@ -32,14 +34,15 @@ export function AccentProvider({ children }: { children: React.ReactNode }) {
 
   // Apply CSS var + persist
 // inside AccentProvider.tsx useEffect that applies vars
-useEffect(() => {
+  useEffect(() => {
     const hsl = ACCENTS[accent].hsl;
     document.documentElement.style.setProperty("--accent", hsl);
-  
-    // simple rule: if mono (white accent), use black text; else white text
-    const fg = accent === "mono" ? "0 0% 0%" : "0 0% 100%";
+
+    // Most accents are bright enough to use white text.
+    // Monochrome needs to flip with the theme (otherwise it becomes white-on-white in light mode).
+    const fg = accent === "mono" ? "var(--mono-accent-foreground)" : "0 0% 100%";
     document.documentElement.style.setProperty("--accent-foreground", fg);
-  
+
     window.localStorage.setItem("accent", accent);
   }, [accent]);
 

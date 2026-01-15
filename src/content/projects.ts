@@ -1,31 +1,41 @@
+// src/content/projects.ts
+
 export type EvidenceTier = "public" | "internal" | "request";
+
+export type ProjectKind = "platform" | "internal-tool" | "app" | "poc";
 
 export type Project = {
   slug: string;
   title: string;
-  org?: "Verizon" | "Personal";
-  suite?: "Verizon Sensor Platform Suite" | "HomeSense";
-  kind: "customer-facing" | "internal-tool" | "platform";
+  org: "Verizon" | "Personal";
+  suite?: string; // e.g., "Verizon Sensor Platform Suite"
+  kind: ProjectKind;
+  caseStudy?: {
+    context?: string;
+    responsibilities?: string[];
+    problems?: string[];
+    approach?: string[];
+    results?: string[];
+    whatILearned?: string;
+  };
   summary: string;
 
-  tags: string[]; // used by the filter UI
+  tags: string[];
   tech: string[];
 
   evidence: {
     tier: EvidenceTier;
     liveUrl?: string;
+    docs?: { label: string; url: string }[];
     notes?: string[];
-    docs?: { label: string; url: string }[]; // NEW (optional)
   };
 
   role: string[];
   highlights: string[];
   constraints: string[];
 
-  systemPatterns?: { // NEW (optional)
-    label: string;
-    items: string[];
-  }[];
+  systemPatterns?: { label: string; items: string[] }[];
+
   story: {
     problem: string;
     approach: string[];
@@ -34,223 +44,361 @@ export type Project = {
   };
 };
 
+
+
+export const TAGS = [
+  "Verizon",
+  "IoT",
+  "Data Visualization",
+  "Knowi",
+  "Micro-frontends",
+  "Web Components",
+  "Performance",
+  "Security",
+  "Internal Tools",
+  "React",
+  "TypeScript",
+  "NGINX",
+  "MongoDB",
+  "Release Management",
+] as const;
+
 export const projects: Project[] = [
   {
-    slug: "sensor-insights",
+    slug: "sensor-insights-platform",
     title: "Sensor Insights Platform",
     org: "Verizon",
     suite: "Verizon Sensor Platform Suite",
     kind: "platform",
     summary:
-      "Insights dashboard for sensor telemetry and operational visibility, focused on clarity, performance, and decision-friendly UI.",
-    tags: ["Verizon", "AWS", "React", "TypeScript", "Data Viz", "Customer-Facing"],
-    tech: ["React", "TypeScript", "AWS", "Highcharts", "CI/CD"],
+      "Insights dashboards for sensor telemetry and operational visibility — focused on UX clarity, performance, and reliable state in complex embedded analytics.",
+    tags: [
+      "Verizon",
+      "IoT",
+      "Data Visualization",
+      "Knowi",
+      "Micro-frontends",
+      "Web Components",
+      "Performance",
+      "Security",
+      "React",
+      "TypeScript",
+      "NGINX",
+      "Release Management",
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Knowi (embedded analytics)",
+      "NGINX / ingress configuration",
+      "Micro-frontend hosting / Web Components",
+    ],
     evidence: {
       tier: "public",
-      liveUrl: "https://www.verizon.com/business/products/internet-of-things/iot-applications/sensor-insights/",
-      notes: [
-        "Public product page (live link).",
-        "NDA-safe case study: responsibilities, patterns, and outcomes (no internal identifiers).",
-      ],
+      liveUrl:
+        "https://www.verizon.com/business/products/internet-of-things/iot-applications/sensor-insights/",
       docs: [
-        { label: "Product page", url: "https://www.verizon.com/business/products/internet-of-things/iot-applications/sensor-insights/" },
-        // You can add the guided tour later if you want
+        {
+          label: "Product page",
+          url: "https://www.verizon.com/business/products/internet-of-things/iot-applications/sensor-insights/",
+        },
+      ],
+      notes: [
+        "Public product page available.",
+        "NDA-safe case study focuses on patterns, performance, and integration reliability (no internal identifiers).",
       ],
     },
-    systemPatterns: [
-      {
-        label: "UI state reliability",
-        items: [
-          "Consistent filter state + URL-friendly navigation patterns",
-          "Clear loading/error/empty states for data-dependent views",
-          "Reusable components to standardize behavior across pages",
-        ],
-      },
-      {
-        label: "Performance patterns",
-        items: [
-          "Render containment for data-heavy panels (reduce unnecessary re-renders)",
-          "Predictable derived state (avoid stale computations)",
-          "Responsive interactions under heavy filtering",
-        ],
-      },
-    ],
     role: [
-      "Frontend / middleware development on a sensor analytics product",
-      "Built/maintained dashboard experiences and data-driven UI components",
+      "Product owner for Sensor Details page and embedded analytics experience areas.",
+      "Feature development, bug fixes, and documentation.",
+      "Release management support and environment configuration (NGINX/ingress).",
+      "Built reusable UI patterns and new-hire resources (Confluence).",
     ],
     highlights: [
-      "Improved usability of complex sensor insights with clearer information architecture.",
-      "Optimized UI responsiveness for data-heavy views (filtering, rendering, state flows).",
+      "Helped demo and secure continued funding during early phase (small team; iterative demo cycles).",
+      "Improved chart render performance by 70%+ across the dashboard experience.",
+      "Supported successful demos for real customers/partners (including Atlanta Hawks and others).",
     ],
     constraints: [
-      "No proprietary data shared; screenshots are avoided or sanitized.",
-      "Architecture described at a pattern level (UI → API → data) without internal identifiers.",
+      "Embedded analytics inside micro-frontend / Shadow DOM environments (web component inside web component).",
+      "CORS + ingress/header constraints for embedded content.",
+      "Security scanning considerations (e.g., ZAP) influencing hosting/integration details.",
+      "Analytics query correctness and stability (SQL/query-layer issues).",
+    ],
+    systemPatterns: [
+      {
+        label: "Reliability",
+        items: [
+          "Standardized loading/error/empty states across data-heavy views.",
+          "Compatibility layer mindset for embedded analytics as an external runtime.",
+          "Defensive UI state to prevent stale/contradictory filters and views.",
+        ],
+      },
+      {
+        label: "Performance",
+        items: [
+          "Reduced unnecessary renders in chart-heavy screens.",
+          "More predictable derived state and update flows under filtering.",
+          "Optimized component boundaries and reuse to keep interactions snappy.",
+        ],
+      },
+      {
+        label: "Integration",
+        items: [
+          "CORS + ingress/header tuning for embedded analytics stability.",
+          "Pragmatic debugging of Shadow DOM/MFE compatibility issues.",
+          "Coordinated fixes spanning config + UI behavior + analytics queries.",
+        ],
+      },
     ],
     story: {
       problem:
-        "Users needed fast, trustworthy sensor insights without drowning in charts, filters, and edge cases.",
+        "Operators needed trustworthy, fast dashboards for sensor telemetry and operational visibility. The experience had to remain usable and performant under real filtering, embedded analytics constraints, and complex hosting environments.",
       approach: [
-        "Streamlined dashboard layout and interaction patterns (filters, drilldowns, states).",
-        "Improved data rendering flows to keep interactions smooth under load.",
-        "Standardized reusable UI pieces to reduce regressions and speed delivery.",
+        "Owned key pages and led prioritization for user-facing insights surfaces.",
+        "Stabilized embedded analytics behavior inside MFE/Web Component contexts.",
+        "Hardened the UX around reliable state (filters, transitions, and data fetch lifecycles).",
+        "Tuned rendering and component boundaries to drastically improve performance.",
       ],
       outcome: [
-        "A more legible dashboard surface that supports operational decision-making.",
-        "More predictable UI performance for large/variable datasets.",
+        "Demonstrations supported continued funding and stakeholder confidence.",
+        "70%+ improvement in chart render times across critical dashboards.",
+        "Successful partner/customer demos with reliable, readable insights.",
       ],
       next: [
-        "Add richer self-serve troubleshooting cues (tooltips, guided diagnostics).",
-        "Continue tuning chart + table rendering under worst-case data volumes.",
+        "Expand case study with a short ‘before/after’ performance narrative and measurable UX improvements (NDA-safe).",
+        "Add a “System Patterns” diagram (high-level, no internal architecture).",
       ],
     },
   },
 
   {
-    slug: "sensor-admin-console",
+    slug: "sensor-configuration-admin-console",
     title: "Sensor Configuration Admin Console",
     org: "Verizon",
     suite: "Verizon Sensor Platform Suite",
     kind: "internal-tool",
     summary:
-      "Internal metadata/configuration console for sensor setup and configuration guardrails — built to reduce errors and speed safe changes.",
-    tags: ["Verizon", "AWS", "React", "TypeScript", "Internal Tooling"],
-    tech: ["React", "TypeScript", "AWS", "Forms/Validation", "RBAC"],
+      "Internal metadata/configuration console for sensor models and configuration updates — designed to reduce reliance on direct API workflows for routine changes.",
+    tags: ["Verizon", "IoT", "Internal Tools", "React", "TypeScript"],
+    tech: ["React", "TypeScript"],
     evidence: {
       tier: "internal",
-      notes: [
-        "Internal tool; no public URL.",
-        "Portfolio includes an interactive replica demonstrating UI/logic patterns with mock data.",
-      ],
+      notes: ["Internal tool — NDA-safe writeup only (no replica, no screenshots)."],
     },
     role: [
-      "Built internal workflows for configuration management and safer operational changes",
-      "Focused on guardrails: validation, role-based patterns, and consistency",
+      "Added configuration fields and supported ongoing metadata additions.",
+      "Minor involvement in early design/POC.",
+      "Created scripts to reliably update sensor configurations at scale (bulk changes).",
     ],
     highlights: [
-      "Reduced configuration friction by consolidating metadata edits into a single guided console.",
-      "Designed workflows that favor correctness (validation + safe defaults) over “fast but risky” edits.",
+      "Enabled faster internal changes to sensor configuration/metadata without relying solely on API workflows.",
+      "Improved operational convenience for configuration updates and corrections.",
     ],
     constraints: [
-      "No internal system names, endpoints, or proprietary schema shared.",
-      "Replica uses fictional fields and mock data; demonstrates patterns only.",
+      "Internal-only tool; must remain NDA-safe in portfolio framing.",
+      "Bulk updates require high reliability and careful edge-case handling.",
+    ],
+    systemPatterns: [
+      {
+        label: "Operational safety",
+        items: [
+          "Bulk-update scripts built for repeatability and reduced manual error.",
+          "Incremental metadata expansion without destabilizing existing models.",
+        ],
+      },
     ],
     story: {
       problem:
-        "Configuration changes are easy to get wrong — internal tools must be boringly correct and hard to misuse.",
+        "Internal teams needed a practical, low-friction way to update sensor configuration and metadata without repeatedly hand-driving API workflows for routine changes.",
       approach: [
-        "Structured forms with validation + clear error states.",
-        "UI patterns that surface consequences before publishing changes.",
-        "Reusable components to enforce consistent behavior across config screens.",
+        "Implemented new configuration fields and supported ongoing metadata expansion.",
+        "Built/maintained bulk update scripts for reliable mass changes when needed.",
       ],
       outcome: [
-        "More reliable configuration workflows with fewer ambiguous states.",
-        "Faster change execution with reduced risk of human error.",
+        "Faster internal configuration changes with less operational overhead.",
+        "More maintainable metadata updates over time.",
       ],
       next: [
-        "Add audit timeline UI (who changed what, when) as a first-class surface.",
-        "Improve discoverability with search + schema-aware field tooling.",
+        "Add a short NDA-safe example of operational guardrails (validation patterns) without proprietary details.",
       ],
     },
   },
 
   {
-    slug: "sensor-sales-questionnaire",
-    title: "Sensor Sales Questionnaire Platform",
+    slug: "sensor-sales-configurator",
+    title: "Sensor Sales Configurator (Questionnaire + Estimation)",
     org: "Verizon",
     suite: "Verizon Sensor Platform Suite",
-    kind: "customer-facing",
+    kind: "internal-tool",
     summary:
-      "Guided questionnaire that routes users to the right sensors/connectivity based on use case constraints — a decision engine disguised as UX.",
-    tags: ["Verizon", "React", "TypeScript", "Customer-Facing", "Product Thinking"],
-    tech: ["React", "TypeScript", "Wizard Flows", "Decision Logic"],
+      "Guided questionnaire that routes users to the right sensor/connectivity bundle and generates an estimate with equipment breakdown — data-driven branching and cost tables.",
+    tags: ["Verizon", "IoT", "Internal Tools", "MongoDB", "React", "TypeScript"],
+    tech: ["React", "TypeScript", "MongoDB (question/mapping configuration)"],
     evidence: {
       tier: "internal",
-      notes: [
-        "No public URL; presented as a functional replica with branching logic.",
-        "Case study focuses on decision design, validation, and UX clarity.",
-      ],
+      notes: ["Internal tool — NDA-safe writeup only (no replica, no screenshots)."],
     },
     role: [
-      "Built guided flow UX for sensor selection and connectivity matching",
-      "Implemented branching logic patterns + robust UI states",
+      "Feature development; owned the Sales Tables / cost breakdown module.",
+      "Maintained and modified MongoDB-backed question + mapping configuration.",
     ],
     highlights: [
-      "Transformed complex selection constraints into a user-friendly guided flow.",
-      "Reduced ambiguity with strong validation and clear “why this recommendation” explanations.",
+      "Delivered a maintainable, data-driven branching flow for guided selection and estimation.",
+      "Improved internal workflow by consolidating questionnaire + estimate generation into a repeatable tool.",
     ],
     constraints: [
-      "No internal product rules shared verbatim; logic shown as generalized patterns.",
+      "Complex branching/mapping rules; many combinations and edge cases.",
+      "Cost table had many moving parts and needed stability under evolving requirements.",
+      "Design constraints: component needed to work within internal CSS standards.",
+    ],
+    systemPatterns: [
+      {
+        label: "Data-driven UX",
+        items: [
+          "Question branching and mapping configured in data (DB) rather than hardcoded forks.",
+          "Deterministic estimate calculation pipeline feeding stable presentation.",
+        ],
+      },
+      {
+        label: "UI robustness",
+        items: [
+          "Cost table built to handle many variable inputs without layout breakage.",
+          "CSS isolation strategies to avoid conflicts with internal standards.",
+        ],
+      },
     ],
     story: {
       problem:
-        "Users don’t want a spec sheet — they want the right recommendation with confidence.",
+        "Teams needed a guided, consistent way to determine sensor/connectivity requirements and produce estimates without manual back-and-forth or brittle spreadsheets.",
       approach: [
-        "Designed wizard steps that progressively narrow requirements.",
-        "Implemented branching logic patterns with clear state + backtracking behavior.",
-        "Explained results: “recommended because…” to earn trust.",
+        "Built/owned the estimate breakdown table with careful modeling and UI constraints.",
+        "Managed the MongoDB-backed mapping to keep the system data-driven and maintainable.",
       ],
       outcome: [
-        "A smoother path from vague use-case → confident sensor + connectivity suggestions.",
+        "More consistent internal guided-selection workflow.",
+        "Estimates and equipment breakdowns generated in a repeatable way.",
       ],
       next: [
-        "Add analytics instrumentation to identify drop-off steps and confusing questions.",
+        "Add a short NDA-safe ‘logic model’ description for branching rules (no proprietary question text).",
       ],
     },
   },
 
   {
-    slug: "video-insights",
-    title: "Verizon Video Insights",
+    slug: "5g-video-insights",
+    title: "5G Video Insights (Vision)",
     org: "Verizon",
     suite: "Verizon Sensor Platform Suite",
     kind: "platform",
     summary:
-      "Video analytics insights surface focused on performant filtering, legible dashboards, and real-world usability.",
-    tags: ["Verizon", "AWS", "React", "TypeScript", "Data Viz", "Customer-Facing"],
-    tech: ["React", "TypeScript", "AWS", "Dashboards", "Performance"],
+      "Video analytics insights surface — early POCs for demos/funding, plus ongoing embedded analytics (Knowi) support and bug fixes.",
+    tags: ["Verizon", "Data Visualization", "Knowi", "React", "TypeScript"],
+    tech: ["React", "TypeScript", "Knowi (embedded analytics)"],
     evidence: {
       tier: "public",
       liveUrl: "https://thingspace.verizon.com/solutions/platforms/5g-video-insights.html",
-      notes: [
-        "Public ThingSpace platform page (live link).",
-        "NDA-safe case study: dashboard ergonomics, state patterns, and performance focus.",
-      ],
       docs: [
-        { label: "Platform page", url: "https://thingspace.verizon.com/solutions/platforms/5g-video-insights.html" },
+        {
+          label: "Platform page",
+          url: "https://thingspace.verizon.com/solutions/platforms/5g-video-insights.html",
+        },
+      ],
+      notes: [
+        "Public platform page available.",
+        "NDA-safe case study focuses on POC contribution + ongoing analytics support.",
       ],
     },
-    systemPatterns: [
-      {
-        label: "Dashboard ergonomics",
-        items: [
-          "Information hierarchy that makes key signals findable fast",
-          "Filter UX that stays stable under complex combinations",
-          "Consistent table/chart interaction patterns",
-        ],
-      },
-      {
-        label: "Performance patterns",
-        items: [
-          "Efficient list/table rendering and predictable state updates",
-          "Avoid expensive recomputations in interactive views",
-        ],
-      },
+    role: [
+      "Contributed to early POCs for demos/funding; handoff occurred after initial phase.",
+      "Ongoing point-of-contact for embedded analytics (Knowi) support and bug fixes.",
     ],
-    role: ["Frontend development on analytics dashboards", "Performance + UX improvements"],
     highlights: [
-      "Improved dashboard ergonomics for analytics-heavy views.",
-      "Strengthened UI state handling for complex filtering/navigation.",
+      "Won a team bugathon (initiative + execution).",
+      "Maintained analytics stability via support and integration troubleshooting.",
     ],
-    constraints: ["NDA-safe presentation; no proprietary datasets included."],
+    constraints: [
+      "Primary focus was support + integration reliability rather than core feature ownership.",
+      "Portfolio framing should emphasize stability/support and early POC contributions.",
+    ],
     story: {
-      problem: "Analytics dashboards fail when they’re slow or unclear — both are fatal.",
+      problem:
+        "Early-stage platform needed convincing demos and ongoing analytics stability as the product evolved, especially around embedded visualization tooling.",
       approach: [
-        "Built consistent filtering and state patterns.",
-        "Optimized render paths for data-heavy views.",
+        "Built early POC surfaces for demos/funding momentum.",
+        "Provided ongoing Knowi integration support and targeted bug fixes as needs arose.",
       ],
-      outcome: ["A faster, clearer analytics experience aligned with real user workflows."],
-      next: ["Add guided insights and self-serve explanations for key metrics."],
+      outcome: [
+        "Supported early demo momentum and ongoing dashboard reliability.",
+        "Recognized via bugathon win.",
+      ],
+      next: [
+        "Add one NDA-safe example of a tricky bug class fixed (embedding lifecycle or rendering issue).",
+      ],
+    },
+  },
+
+  {
+    slug: "homesense",
+    title: "HomeSense (Personal)",
+    org: "Personal",
+    kind: "app",
+    summary:
+      "IoT sensing + cloud + dashboarding — personal flagship project focused on reliable data capture, clean UI, and scalable AWS-centric architecture.",
+    tags: ["IoT", "AWS", "React", "TypeScript", "Data Visualization", "Performance"],
+    tech: ["React", "TypeScript", "AWS (serverless)", "IoT sensors", "Charts"],
+    evidence: {
+      tier: "request",
+      notes: ["In progress — case study and repo/demo links will be added."],
+    },
+    role: ["End-to-end ownership (design, implementation, deployment)."],
+    highlights: ["Architecture-first build focusing on maintainability and data integrity."],
+    constraints: ["Work-in-progress; portfolio will show incremental milestones."],
+    story: {
+      problem:
+        "Build a complete sensor-to-dashboard system with reliable data handling, useful visualizations, and scalable cloud patterns.",
+      approach: [
+        "Incremental delivery: ingestion → storage → API → UI dashboards.",
+        "Reusable components and observable, testable data flows.",
+      ],
+      outcome: ["MVP and follow-on milestones will be documented as case studies."],
+      next: ["Add public repo link + demo URL once stable."],
     },
   },
 ];
+
+/** Generic getter (all projects) */
+export function getProjects(): Project[] {
+  return projects;
+}
+
+/** Find one project by slug */
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** Filter by org */
+export function getProjectsByOrg(org: Project["org"]): Project[] {
+  return projects.filter((p) => p.org === org);
+}
+
+/** Verizon suite */
+export function getVerizonSuite(): Project[] {
+  return projects.filter(
+    (p) => p.org === "Verizon" && p.suite === "Verizon Sensor Platform Suite"
+  );
+}
+
+/** Convenience: public projects */
+export function getPublicProjects(): Project[] {
+  return projects.filter((p) => p.evidence.tier === "public");
+}
+
+/** Convenience: projects that include a tag */
+export function getProjectsByTag(tag: string): Project[] {
+  return projects.filter((p) => p.tags.includes(tag));
+}
+
+export function getAllTags() {
+  return Array.from(new Set(projects.flatMap((p) => p.tags ?? []))).sort();
+}

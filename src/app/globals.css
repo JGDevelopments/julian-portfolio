@@ -1,26 +1,38 @@
+@config "../../tailwind.config.js";
 @import "tailwindcss";
 
-:root { 
+/* Tailwind v4: make `dark:` respond to the `.dark` class (next-themes), not OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Base theme variables */
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+
   /* Default accent = electric blue (HSL triplet) */
   --accent: 210 100% 60%;
- }
-
-/* :root {
-  --background: #ffffff;
-  --foreground: #171717;
-} */
-
-:root {
-  --accent: 210 100% 60%;
   --accent-foreground: 0 0% 100%;
+
+  /* Theme-aware monochrome accent (prevents "white on white" in light mode) */
+  --mono-accent: 0 0% 0%;
+  --mono-accent-foreground: 0 0% 100%;
 }
 
-/* optional: you can tweak accent per theme if you ever want */
+/* Dark mode overrides (used when .dark class is present via next-themes) */
 .dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
   /* keep same accent in dark for now */
   --accent: 210 100% 60%;
+  --accent-foreground: 0 0% 100%;
+
+  /* In dark mode, monochrome flips to stay high-contrast */
+  --mono-accent: 0 0% 100%;
+  --mono-accent-foreground: 0 0% 0%;
 }
 
+/* Tailwind v4 theme mapping (fine to keep) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -28,12 +40,9 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* IMPORTANT:
+   Remove the prefers-color-scheme override.
+   next-themes is controlling theme via the .dark class. */
 
 body {
   background: var(--background);
